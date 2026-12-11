@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171311">
-  <meta name="description" content="SuperBurger: hamburguesas clásicas, con queso, queso y chorizo y especiales. Descubre nuestro menú.">
-  <title>SuperBurger | Menú</title>
+  <meta name="description" content="La Super Hamburguesa: hamburguesas clásicas, con queso, queso y chorizo y especiales. Descubre nuestro menú.">
+  <title>La Super Hamburguesa | Menú</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
 </head>
 <body>
   <header><div class="wrap nav">
-    <a class="brand" href="#"><span class="brand-mark">🍔</span><span>SUPER<em>BURGER</em></span></a>
+    <a class="brand" href="#"><span class="brand-mark">🍔</span><span>LA SUPER HAMBURGUESA</span></a>
     <div class="nav-right"><a href="#menu">Nuestro menú</a><button class="cart-btn" id="open-cart">Mi pedido <span class="cart-count" id="cart-count">0</span></button></div>
   </div></header>
   <main>
@@ -41,7 +41,7 @@
       <div class="note"><strong>¿Cómo hacer tu pedido?</strong> Añade al carrito las hamburguesas que quieras y copia el resumen de tu pedido para enviarlo por el medio de contacto del negocio. Los precios se muestran como “consultar” hasta que se indiquen los valores oficiales.</div>
     </section>
   </main>
-  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> SuperBurger. Todos los derechos reservados.</span><span>Hecho con 🍔 y mucho sabor.</span></div></footer>
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> La Super Hamburguesa. Todos los derechos reservados.</span><span>Hecho con 🍔 y mucho sabor.</span></div></footer>
   <div class="overlay" id="overlay" aria-hidden="true"><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title"><div class="drawer-head"><h2 id="cart-title">Tu pedido</h2><button class="close" id="close-cart" aria-label="Cerrar">×</button></div><div id="cart-items"><div class="empty">Tu carrito está vacío. ¡Añade tu favorita!</div></div><div class="drawer-actions"><button class="primary" id="copy-order">Copiar pedido</button><button class="secondary" id="clear-cart">Vaciar carrito</button><p class="hint">El resumen se copiará para que puedas pegarlo en tu mensaje. Esta página aún no está conectada a WhatsApp ni a un sistema de pagos.</p></div></aside></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
@@ -68,7 +68,7 @@
     overlay.addEventListener('click',event=>{if(event.target===overlay)closeCart()});
     document.addEventListener('keydown',event=>{if(event.key==='Escape')closeCart()});
     document.getElementById('clear-cart').addEventListener('click',()=>{cart.clear();renderCart();notify('Carrito vaciado')});
-    document.getElementById('copy-order').addEventListener('click',async()=>{if(!cart.size){notify('Añade productos primero');return}const lines=['Hola, quiero hacer este pedido en SuperBurger:','',...[...cart.entries()].map(([name,item])=>item.qty+' × '+name),'','¿Me pueden confirmar el precio?'];const text=lines.join('\n');try{await navigator.clipboard.writeText(text);notify('Pedido copiado. ¡Ya puedes pegarlo!')}catch(error){const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();notify('Pedido copiado. ¡Ya puedes pegarlo!')}});
+    document.getElementById('copy-order').addEventListener('click',async()=>{if(!cart.size){notify('Añade productos primero');return}const lines=['Hola, quiero hacer este pedido en La Super Hamburguesa:','',...[...cart.entries()].map(([name,item])=>item.qty+' × '+name),'','¿Me pueden confirmar el precio?'];const text=lines.join('\n');try{await navigator.clipboard.writeText(text);notify('Pedido copiado. ¡Ya puedes pegarlo!')}catch(error){const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();notify('Pedido copiado. ¡Ya puedes pegarlo!')}});
     renderCart();
   </script>
 </body>
